@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title or "Centro de Control de Asistencias" }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+  <div class="container">
+
+    <header class="topbar clean">
+      <div class="header-center">
+        <h1 class="system-title">Centro de Control de Asistencias</h1>
+        <p class="system-sub">
+          Gestión inteligente de checadas y nómina<br>
+          <span class="byline">by Silicatos Especiales S.A. de C.V.</span>
+        </p>
+        <div class="clock-wrap">
+          <span class="clock" id="clock">—</span>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a href="/home">🏠 Inicio</a>
+        <a href="/nomina">📊 Nómina</a>
+        <a href="/excepciones">🗓️ Excepciones</a>
+      </nav>
+    </header>
+
+    {% block content %}{% endblock %}
+
+    <footer class="footer">
+      Sistema de Control de Asistencias · v1.0.0 · © 2026 Silicatos Especiales S.A. de C.V.
+    </footer>
+
+  </div>
+
+  <script>
+  (function(){
+    function pad(n){ return String(n).padStart(2,'0'); }
+    const dias = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+
+    function tick(){
+      const el = document.getElementById("clock");
+      if(!el) return;
+
+      const now = new Date();
+      const d = dias[now.getDay()];
+      const dd = pad(now.getDate());
+      const mm = pad(now.getMonth()+1);
+      const yyyy = now.getFullYear();
+      const hh = pad(now.getHours());
+      const mi = pad(now.getMinutes());
+      const ss = pad(now.getSeconds());
+
+      el.textContent = `${d} ${dd}/${mm}/${yyyy} ${hh}:${mi}:${ss}`;
+    }
+
+    tick();
+    setInterval(tick, 1000);
+  })();
+  </script>
+
+  <!-- OCEAN BACKGROUND -->
+  <div class="ocean" aria-hidden="true">
+    <div class="wave"></div>
+    <div class="wave"></div>
+  </div>
+</body>
+</html>

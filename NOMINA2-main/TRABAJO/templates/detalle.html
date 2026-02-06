@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card">
+  <h2 class="title">
+    Detalle: {{ uid }}{% if nombre %} — {{ nombre }}{% endif %}
+  </h2>
+
+  <p class="muted">
+    Validación estricta por horario.
+    <b>Un solo día incorrecto cancela el premio.</b>
+  </p>
+
+  <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+    <a class="btn" href="/nomina/{{ tipo }}">⬅ Volver al resumen</a>
+    <a class="btn primary" href="/nomina/{{ tipo }}/download/detalle/{{ uid }}">
+      Descargar Excel detalle
+    </a>
+  </div>
+</div>
+
+<div style="height:16px"></div>
+
+<div class="card">
+{% if diario is not none and not diario.empty %}
+
+  <div class="table-wrap">
+    <table class="table-pro">
+      <thead>
+        <tr>
+          <th class="col-date">Fecha</th>
+          <th class="col-time">Entrada</th>
+          <th class="col-time">Descanso</th>
+          <th class="col-time">Regreso</th>
+          <th class="col-time">Salida</th>
+          <th class="col-total">Total</th>
+          <th class="col-valid">Válido</th>
+          <th class="col-miss">Faltan</th>
+          <th class="col-reason">Razón</th>
+        </tr>
+      </thead>
+
+      <tbody>
+      {% for r in diario.to_dict(orient="records") %}
+
+        {# usar regla estricta #}
+        {% set ok = (r.get("dia_premio") if r.get("dia_premio") is not none else r.get("dia_valido")) %}
+        {% set faltan = r.get("faltan") or 0 %}
+        {% set razon = r.get("razon") or "" %}
+
+        <tr class="{{ 'goodrow' if ok else 'badrow' }}">
+
+          <td class="col-date"><b>{{ r.get("Fecha","") }}</b></td>
+
+          <td class="col-time">
+            {% if r.get("entrada") %}
+              {{ r.get("entrada") }}
+            {% else %}
+              <span class="badcell">—</span>
+            {% endif %}
+          </td>
+
+          <td class="col-time">
+            {% if r.get("descanso_ini") %}
+              {{ r.get("descanso_ini") }}
+            {% else %}
+              <span class="badcell">—</span>
+            {% endif %}
+          </td>
+
+          <td class="col-time">
+            {% if r.get("descanso_fin") %}
+              {{ r.get("descanso_fin") }}
+            {% else %}
+              <span class="badcell">—</span>
+            {% endif %}
+          </td>
+
+          <td class="col-time">
+            {% if r.get("salida") %}
+              {{ r.get("salida") }}
+            {% else %}
+              <span class="badcell">—</span>
+            {% endif %}
+          </td>
+
+          <td class="col-total">
+            {{ r.get("total_checadas","") }}
+          </td>
+
+          <td class="col-valid">
+            {% if ok %}
+              <span class="ok">Sí</span>
+            {% else %}
+              <span class="bad">No</span>
+            {% endif %}
+          </td>
+
+          <td class="col-miss">
+            {% if faltan > 0 %}
+              <span class="bad">{{ faltan }}</span>
+            {% else %}
+              <span class="ok">0</span>
+            {% endif %}
+          </td>
+
+          <td class="col-reason">
+            {% if razon == "OK" %}
+              <span class="ok">Cumple horario</span>
+            {% elif "Tarde" in razon %}
+              <span class="bad">⏰ {{ razon }}</span>
+            {% elif "Descanso" in razon %}
+              <span class="bad">🍽 {{ razon }}</span>
+            {% elif "Faltan" in razon %}
+              <span class="bad">❌ {{ razon }}</span>
+            {% else %}
+              <span class="muted">{{ razon }}</span>
+            {% endif %}
+          </td>
+
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div style="height:10px"></div>
+  <p class="muted">
+    “Razón” indica exactamente por qué un día no es válido según RH.
+  </p>
+
+{% else %}
+  <p class="muted">No hay datos para este usuario.</p>
+{% endif %}
+</div>
+
+{% endblock %}   

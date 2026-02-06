@@ -1,0 +1,219 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page">
+
+  <!-- ACCESOS PRIORITARIOS -->
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">🏠 Inicio</h2>
+        <p class="card-sub">Accesos rápidos y calendario con días oficiales + conmemorativos integrados.</p>
+      </div>
+      <span class="badge">Centro de Control</span>
+    </div>
+
+    <div class="actions actions-priority">
+      <a class="btn primary btn-big" href="/nomina">📊 Nómina</a>
+      <a class="btn ghost btn-big" href="/excepciones">🗓️ Excepciones</a>
+    </div>
+
+    <p class="muted small" style="margin-top:10px;">
+      Los eventos se muestran dentro del calendario (tipo + título). Semana inicia en Lunes.
+    </p>
+  </div>
+
+  <!-- EVENTOS: data-json -->
+  <div id="festivosData"
+       data-json='[
+         {% if festivos %}
+           {% for f in festivos %}
+             {"fecha":"{{ f.fecha }}","tipo":"{{ (f.tipo or "Especial")|e }}","titulo":"{{ (f.titulo or "")|e }}","detalle":"{{ (f.detalle or "")|e }}"}{% if not loop.last %},{% endif %}
+           {% endfor %}
+         {% endif %}
+       ]'></div>
+
+  <!-- CALENDARIO -->
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">🗓️ Calendario</h2>
+        <p class="card-sub">Fechas reales México (LFT) + cultura/salud/conmemorativas.</p>
+      </div>
+      <span class="badge">Mes</span>
+    </div>
+
+    <div class="mini-cal">
+      <div class="cal-top">
+        <button class="cal-btn" id="calPrev" type="button" aria-label="Mes anterior">◀</button>
+        <div class="cal-title" id="calTitle">—</div>
+        <button class="cal-btn" id="calNext" type="button" aria-label="Mes siguiente">▶</button>
+      </div>
+
+      <div class="cal-head">
+        <div>Lu</div><div>Ma</div><div>Mi</div><div>Ju</div><div>Vi</div><div>Sa</div><div>Do</div>
+      </div>
+
+      <div class="cal-grid" id="calGrid"></div>
+
+      <!-- Leyenda -->
+      <div class="cal-legend" aria-label="Leyenda de colores" style="margin-top:12px;">
+        <div class="legend-item t-oficial"><span></span> Oficial (LFT)</div>
+        <div class="legend-item t-civico"><span></span> Cívico</div>
+        <div class="legend-item t-salud"><span></span> Salud</div>
+        <div class="legend-item t-conmemorativo"><span></span> Conmemorativo</div>
+        <div class="legend-item t-cultural"><span></span> Cultural</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+  // Leer eventos desde data-json
+  var holder = document.getElementById("festivosData");
+  var arr = [];
+  try { arr = JSON.parse((holder && holder.getAttribute("data-json")) || "[]"); }
+  catch(e){ arr = []; }
+
+  // Map ISO -> [eventos...]
+  var mapISO = new Map();
+  for (var i=0; i<arr.length; i++){
+    var f = arr[i];
+    if(!f || !f.fecha) continue;
+    if(!mapISO.has(f.fecha)) mapISO.set(f.fecha, []);
+    mapISO.get(f.fecha).push(f);
+  }
+
+  var months = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+  var current = new Date(); current.setDate(1);
+
+  var grid = document.getElementById("calGrid");
+  var title = document.getElementById("calTitle");
+
+  function pad(n){ return String(n).padStart(2,"0"); }
+  function toISO(d){ return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()); }
+
+  function applyTipoClass(el, tipoRaw){
+    var tipo = String(tipoRaw || "Especial").toLowerCase();
+    if (tipo.includes("oficial")) el.classList.add("t-oficial");
+    else if (tipo.includes("cívico") || tipo.includes("civico")) el.classList.add("t-civico");
+    else if (tipo.includes("salud")) el.classList.add("t-salud");
+    else if (tipo.includes("conmemor")) el.classList.add("t-conmemorativo");
+    else if (tipo.includes("cultural")) el.classList.add("t-cultural");
+    else el.classList.add("t-especial");
+  }
+
+  function render(){
+    if(!grid || !title) return;
+
+    grid.innerHTML = "";
+    title.textContent = months[current.getMonth()] + " " + current.getFullYear();
+
+    // Semana inicia en Lunes (Lu..Do)
+    var firstDay = new Date(current.getFullYear(), current.getMonth(), 1);
+    var start = (firstDay.getDay() + 6) % 7; // ✅ Lunes=0
+
+    var last = new Date(current.getFullYear(), current.getMonth()+1, 0).getDate();
+    var todayISO = toISO(new Date());
+
+    // Vacíos
+    for(var k=0; k<start; k++){
+      var e = document.createElement("div");
+      e.className = "day empty";
+      grid.appendChild(e);
+    }
+
+    // Días del mes
+    for(var d=1; d<=last; d++){
+      var cellDate = new Date(current.getFullYear(), current.getMonth(), d);
+      var iso = toISO(cellDate);
+
+      var el = document.createElement("div");
+      el.className = "day";
+
+      var num = document.createElement("div");
+      num.className = "day-num";
+      num.textContent = d;
+      el.appendChild(num);
+
+      if(iso === todayISO) el.classList.add("today");
+
+      var events = mapISO.get(iso) || [];
+      if(events.length){
+        el.classList.add("holiday");
+
+        // Orden: Oficial primero para que tenga prioridad visual
+        events.sort(function(a,b){
+          var ta = String(a.tipo||"").toLowerCase();
+          var tb = String(b.tipo||"").toLowerCase();
+          var pa = ta.includes("oficial") ? 0 : 1;
+          var pb = tb.includes("oficial") ? 0 : 1;
+          return pa - pb;
+        });
+
+        // Tomamos el principal para color
+        applyTipoClass(el, events[0].tipo);
+
+        // Tooltip con todos
+        var tip = "";
+        for(var x=0; x<events.length; x++){
+          var ev = events[x];
+          tip += (ev.tipo||"Especial") + ": " + (ev.titulo||"") + (ev.detalle ? " — " + ev.detalle : "");
+          if(x < events.length-1) tip += " | ";
+        }
+        el.title = tip;
+
+        // Render 1 o 2 eventos (para no saturar)
+        var maxShow = Math.min(2, events.length);
+        for(var j=0; j<maxShow; j++){
+          var info = events[j];
+
+          var tag = document.createElement("div");
+          tag.className = "day-tag";
+          tag.textContent = String(info.tipo || "Especial").slice(0, 12);
+          el.appendChild(tag);
+
+          var sub = document.createElement("div");
+          sub.className = "day-sub";
+          sub.textContent = String(info.titulo || "").slice(0, 44);
+          el.appendChild(sub);
+
+          if(j === 0 && events.length > 1){
+            // separador sutil si hay más de 1
+            var sep = document.createElement("div");
+            sep.style.height = "1px";
+            sep.style.width = "70%";
+            sep.style.opacity = ".12";
+            sep.style.background = "rgba(15,23,42,.5)";
+            el.appendChild(sep);
+          }
+        }
+      }
+
+      grid.appendChild(el);
+    }
+  }
+
+  var prev = document.getElementById("calPrev");
+  var next = document.getElementById("calNext");
+
+  if(prev) prev.addEventListener("click", function(){
+    current.setMonth(current.getMonth()-1);
+    current.setDate(1);
+    render();
+  });
+
+  if(next) next.addEventListener("click", function(){
+    current.setMonth(current.getMonth()+1);
+    current.setDate(1);
+    render();
+  });
+
+  render();
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div style="max-width: 720px; margin: 0 auto; padding: 20px;">
+  <h2 style="margin-bottom: 6px;">Nueva Vacación 🟨</h2>
+  <p style="margin-top: 0; color: #555;">Captura un periodo exacto por empleado.</p>
+
+  <form method="post" action="{{ url_for('incidencia_nueva') }}"
+        style="margin-top: 16px; border:1px solid #e5e7eb; border-radius:14px; padding: 16px;">
+
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+      <div>
+        <label style="display:block; font-weight:600; margin-bottom:6px;">No. de Usuario</label>
+        <input name="uid" required placeholder="2013"
+               style="width:100%; padding:10px 12px; border-radius:10px; border:1px solid #d1d5db;">
+      </div>
+
+      <div>
+        <label style="display:block; font-weight:600; margin-bottom:6px;">Tipo</label>
+        <input name="tipo" value="VACACIONES" readonly
+               style="width:100%; padding:10px 12px; border-radius:10px; border:1px solid #d1d5db; background:#f9fafb;">
+      </div>
+
+      <div>
+        <label style="display:block; font-weight:600; margin-bottom:6px;">Fecha inicio</label>
+        <input type="date" name="inicio" required
+               style="width:100%; padding:10px 12px; border-radius:10px; border:1px solid #d1d5db;">
+      </div>
+
+      <div>
+        <label style="display:block; font-weight:600; margin-bottom:6px;">Fecha fin</label>
+        <input type="date" name="fin" required
+               style="width:100%; padding:10px 12px; border-radius:10px; border:1px solid #d1d5db;">
+      </div>
+    </div>
+
+    <div style="margin-top: 12px;">
+      <label style="display:block; font-weight:600; margin-bottom:6px;">Comentario (opcional)</label>
+      <input name="comentario" placeholder="Ej: Vacaciones autorizadas"
+             style="width:100%; padding:10px 12px; border-radius:10px; border:1px solid #d1d5db;">
+    </div>
+
+    {% if error %}
+      <div style="margin-top: 12px; background:#fee2e2; color:#991b1b; padding:10px 12px; border-radius:10px;">
+        {{ error }}
+      </div>
+    {% endif %}
+
+    <div style="display:flex; gap:10px; margin-top: 16px;">
+      <button type="submit"
+              style="background:#111827; color:white; padding:10px 14px; border-radius:10px; border:none; cursor:pointer;">
+        Guardar
+      </button>
+
+      <a href="{{ url_for('incidencias') }}"
+         style="padding:10px 14px; border-radius:10px; border:1px solid #d1d5db; text-decoration:none; color:#111827;">
+        Cancelar
+      </a>
+    </div>
+  </form>
+
+  <div style="margin-top: 14px; color:#6b7280; font-size: 14px;">
+    Nota: después conectamos esto para que al exportar Excel se pinte amarillo 🟨 y salga “VACACIONES”.
+  </div>
+</div>
+
+{% endblock %}

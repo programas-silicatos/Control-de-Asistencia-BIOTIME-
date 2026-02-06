@@ -1,0 +1,704 @@
+:root{
+  --panel:#ffffff;
+  --panel2:#f8fafc;
+  --text:#0f172a;
+  --muted:#475569;
+  --line:rgba(15,23,42,.12);
+  --primary:#2563eb;
+  --primary-soft:#dbeafe;
+  --shadow: 0 12px 34px rgba(0,0,0,.10);
+  --radius: 20px;
+}
+
+*{ box-sizing:border-box; }
+html, body{ height:100%; }
+
+body{
+  margin:0;
+  color:var(--text);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255,254,234,1) 0%,
+    rgba(255,254,234,1) 40%,
+    #CFEFF2 100%
+  );
+  overflow-x:hidden;
+}
+
+/* ===== Layout container ===== */
+.container{
+  max-width:1120px;
+  margin:24px auto;
+  padding:0 18px;
+}
+
+/* ===== Header ===== */
+.topbar.clean{
+  background: transparent;
+  box-shadow: none;
+  padding: 18px 0 10px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:14px;
+}
+
+.header-center{ text-align:center; }
+
+.system-title{
+  margin:0;
+  font-size:36px;
+  font-weight:900;
+  letter-spacing:-.6px;
+}
+
+.system-sub{
+  margin-top:6px;
+  font-size:15px;
+  color:var(--muted);
+  line-height: 1.5;
+}
+
+.byline{
+  font-size:13px;
+  font-weight:800;
+  color:#64748b;
+}
+
+.clock-wrap{
+  margin-top:10px;
+  display:flex;
+  justify-content:center;
+}
+.clock{
+  display:inline-block;
+  padding:8px 12px;
+  border-radius:999px;
+  background: rgba(255,255,255,.75);
+  border: 1px solid rgba(15,23,42,.08);
+  box-shadow: 0 10px 24px rgba(0,0,0,.06);
+  font-weight:900;
+  font-size:13px;
+  color:#334155;
+}
+
+/* ===== Nav ===== */
+.nav{
+  display:flex;
+  gap:20px;
+  flex-wrap: wrap;
+  justify-content:center;
+}
+
+.nav a{
+  text-decoration:none;
+  font-weight:900;
+  font-size:14px;
+  color:var(--text);
+  padding:10px 12px;
+  border-radius: 14px;
+  background: rgba(255,255,255,.55);
+  border: 1px solid rgba(15,23,42,.08);
+  box-shadow: 0 10px 24px rgba(0,0,0,.05);
+}
+
+.nav a:hover{
+  background: rgba(37,99,235,.10);
+}
+
+/* ===== Footer ===== */
+.footer{
+  margin-top:40px;
+  padding-top:16px;
+  padding-bottom:90px; /* para que respire sobre el mar */
+  border-top:1px solid rgba(0,0,0,.08);
+  text-align:center;
+  font-size:13px;
+  color:#64748b;
+}
+
+/* =========================
+   UI: tarjetas / página
+   ========================= */
+.page{
+  margin-top: 18px;
+  display:grid;
+  gap: 18px;
+}
+
+.card, .panel{
+  background: rgba(255,255,255,.92);
+  border: 1px solid rgba(15,23,42,.08);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px;
+  backdrop-filter: blur(6px);
+}
+
+.card-header{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom: 12px;
+}
+
+.card-title{
+  margin:0;
+  font-size:18px;
+  font-weight: 950;
+  letter-spacing:-.3px;
+}
+
+.card-sub{
+  margin:6px 0 0;
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 10px;
+  border-radius:999px;
+  font-weight:900;
+  font-size:12px;
+  background:#e0e7ff;
+  color:#1e40af;
+  border: 1px solid rgba(37,99,235,.15);
+}
+
+/* ===== Buttons ===== */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:10px 16px;
+  border-radius:14px;
+  border:1px solid rgba(0,0,0,.12);
+  background: rgba(255,255,255,.9);
+  font-weight:900;
+  cursor:pointer;
+  text-decoration:none;
+  color:var(--text);
+  transition: transform .12s ease, background .12s ease;
+}
+
+.btn:hover{
+  background: rgba(248,250,252,.95);
+  transform: translateY(-1px);
+}
+
+.btn:active{ transform: translateY(0px); }
+
+.btn.primary{
+  background:var(--primary);
+  color:white;
+  border:none;
+}
+.btn.primary:hover{ background:#1d4ed8; }
+
+.btn.ghost{
+  background:var(--primary-soft);
+  border:none;
+  color:#1e40af;
+}
+
+.actions{
+  display:flex;
+  gap:10px;
+  flex-wrap: wrap;
+}
+
+/* Prioridad botones */
+.actions-priority{ gap:12px; }
+.btn-big{
+  padding: 14px 18px;
+  font-size: 15px;
+  border-radius: 16px;
+  font-weight: 950;
+}
+
+/* ===== Alerts ===== */
+.alert{
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(0,0,0,.08);
+  background: rgba(255,255,255,.92);
+  box-shadow: 0 10px 24px rgba(0,0,0,.06);
+  color: #0f172a;
+  margin-top: 10px;
+}
+
+.alert.error{
+  border-color: rgba(239,68,68,.25);
+  background: rgba(254,242,242,.92);
+}
+
+.alert.ok{
+  border-color: rgba(34,197,94,.25);
+  background: rgba(240,253,244,.92);
+}
+
+/* ===== Forms ===== */
+form{
+  background: rgba(255,255,255,.80);
+  border: 1px solid rgba(15,23,42,.08);
+  border-radius: 16px;
+  padding: 14px;
+}
+
+label{
+  font-weight: 900;
+  font-size: 13px;
+  color: #334155;
+  display:block;
+  margin: 10px 0 6px;
+}
+
+select, input[type="text"], input[type="file"], input[type="date"], input[type="number"]{
+  width:100%;
+  padding: 11px 12px;
+  border-radius: 12px;
+  border:1px solid rgba(0,0,0,.16);
+  background: white;
+  font-size: 14px;
+  outline: none;
+}
+
+select:focus, input:focus{
+  border-color: rgba(37,99,235,.55);
+  box-shadow: 0 0 0 4px rgba(37,99,235,.14);
+}
+
+/* ===== Tables ===== */
+.table-wrap{
+  overflow:auto;
+  border-radius: 16px;
+  border: 1px solid rgba(15,23,42,.08);
+  background: rgba(255,255,255,.92);
+  box-shadow: 0 12px 28px rgba(0,0,0,.08);
+}
+
+table{
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 720px;
+}
+
+thead th{
+  text-align:left;
+  font-size: 13px;
+  font-weight: 950;
+  color: #334155;
+  background: rgba(15,23,42,.04);
+  padding: 12px 12px;
+  border-bottom: 1px solid rgba(15,23,42,.08);
+  position: sticky;
+  top: 0;
+}
+
+tbody td{
+  padding: 12px 12px;
+  border-bottom: 1px solid rgba(15,23,42,.06);
+  font-size: 14px;
+  color:#0f172a;
+}
+
+tbody tr:hover td{
+  background: rgba(37,99,235,.05);
+}
+
+/* ===== small helpers ===== */
+.muted{ color: var(--muted); }
+.right{ text-align:right; }
+.small{ font-size: 13px; }
+
+/* =========================
+   OCEAN BACKGROUND
+   ========================= */
+.ocean{
+  height:90px;
+  width:100%;
+  position:fixed;
+  bottom:0;
+  left:0;
+  background:#015871;
+  z-index:-1;
+  pointer-events:none;
+}
+
+.wave{
+  background:url(https://s3-us-west-2.amazonaws.com/s.cdpn.io/85486/wave.svg) repeat-x;
+  position:absolute;
+  top:-198px;
+  width:6400px;
+  height:198px;
+  animation: wave 12s linear infinite;
+  transform: translate3d(0,0,0);
+}
+
+.wave:nth-of-type(2){
+  top:-170px;
+  animation: wave 14s linear infinite, swell 10s ease-in-out infinite;
+  opacity:.9;
+}
+
+@keyframes wave{
+  from{ margin-left:0; }
+  to{ margin-left:-1600px; }
+}
+
+@keyframes swell{
+  0%,100%{ transform:translateY(-20px); }
+  50%{ transform:translateY(5px); }
+}
+
+/* =========================
+   CALENDAR (final)
+   ========================= */
+
+.mini-cal{
+  margin-top:12px;
+  background: rgba(255,255,255,.85);
+  border-radius: 16px;
+  padding:12px;
+  border:1px solid rgba(0,0,0,.08);
+}
+
+.cal-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:10px;
+}
+
+.cal-title{
+  font-weight:950;
+  color:#0f172a;
+  text-align:center;
+  flex: 1;
+}
+
+.cal-btn{
+  border:none;
+  background: rgba(37,99,235,.10);
+  color:#1e40af;
+  font-weight:900;
+  border-radius: 12px;
+  padding:8px 10px;
+  cursor:pointer;
+}
+.cal-btn:hover{ background: rgba(37,99,235,.16); }
+
+.cal-head{
+  display:grid;
+  grid-template-columns: repeat(7,1fr);
+  font-weight:900;
+  font-size:13px;
+  color:#475569;
+  margin-bottom:8px;
+}
+
+.cal-grid{
+  display:grid;
+  grid-template-columns: repeat(7,1fr);
+  gap:10px;
+}
+
+/* Día: espacio suficiente para tipo + título */
+.day{
+  height: 84px;
+  border-radius: 14px;
+  background: #f3f6fb;
+  border: 1px solid rgba(15,23,42,.08);
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+
+  padding: 8px 8px;
+  gap: 5px;
+  overflow:hidden;
+}
+
+.day.empty{
+  background: transparent;
+  border: none;
+}
+
+/* número */
+.day-num{
+  font-size: 13px;
+  font-weight: 950;
+  line-height: 1;
+  color:#0f172a;
+  opacity: .95;
+}
+
+/* etiqueta tipo */
+.day-tag{
+  font-size: 10px;
+  font-weight: 950;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(0,0,0,.10);
+}
+
+/* título: 2 líneas sin cortarse feo (compat) */
+.day-sub{
+  font-size: 10.5px;
+  font-weight: 850;
+  line-height: 1.15;
+  text-align: center;
+  color: rgba(15,23,42,.82);
+
+  display: -webkit-box;
+  display: box;
+  -webkit-box-orient: vertical;
+  box-orient: vertical;
+
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+
+  overflow: hidden;
+  white-space: normal;
+  max-width: 100%;
+  padding: 0 2px;
+}
+
+/* hoy (si no es especial) */
+.day.today{
+  background: rgba(37,99,235,.18);
+  border-color: rgba(37,99,235,.45);
+}
+
+/* ===== Colores por tipo ===== */
+
+/* OFICIAL (azul) */
+.day.t-oficial{
+  background: rgba(37,99,235,.12);
+  border-color: rgba(37,99,235,.35);
+}
+.day.t-oficial .day-tag{
+  background: rgba(37,99,235,.18);
+  color: #1e3a8a;
+  border-color: rgba(37,99,235,.28);
+}
+
+/* CÍVICO (ámbar) */
+.day.t-civico{
+  background: rgba(245,158,11,.12);
+  border-color: rgba(245,158,11,.35);
+}
+.day.t-civico .day-tag{
+  background: rgba(245,158,11,.18);
+  color: #7c2d12;
+  border-color: rgba(245,158,11,.28);
+}
+
+/* SALUD (verde) */
+.day.t-salud{
+  background: rgba(16,185,129,.12);
+  border-color: rgba(16,185,129,.35);
+}
+.day.t-salud .day-tag{
+  background: rgba(16,185,129,.18);
+  color: #065f46;
+  border-color: rgba(16,185,129,.28);
+}
+
+/* CONMEMORATIVO (morado) */
+.day.t-conmemorativo{
+  background: rgba(168,85,247,.12);
+  border-color: rgba(168,85,247,.32);
+}
+.day.t-conmemorativo .day-tag{
+  background: rgba(168,85,247,.18);
+  color: #5b21b6;
+  border-color: rgba(168,85,247,.25);
+}
+
+/* CULTURAL (rosa) */
+.day.t-cultural{
+  background: rgba(236,72,153,.11);
+  border-color: rgba(236,72,153,.30);
+}
+.day.t-cultural .day-tag{
+  background: rgba(236,72,153,.16);
+  color: #9d174d;
+  border-color: rgba(236,72,153,.24);
+}
+
+/* Hoy + especial: que destaque bonito */
+.day.today.t-oficial,
+.day.today.t-civico,
+.day.today.t-salud,
+.day.today.t-conmemorativo,
+.day.today.t-cultural{
+  box-shadow: 0 10px 24px rgba(0,0,0,.08);
+  outline: 2px solid rgba(37,99,235,.22);
+  outline-offset: 2px;
+}
+
+/* Responsive */
+@media (max-width: 900px){
+  .day{ height: 76px; }
+  .day-sub{ font-size: 10px; }
+}
+@media (max-width: 520px){
+  .day{ height: 68px; padding: 6px; }
+  .day-tag{ font-size: 9px; padding: 2px 6px; }
+  .day-sub{
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+  }
+}
+.cal-legend{
+  margin-top:12px;
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.legend-item{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-weight:900;
+  font-size:13px;
+  padding:8px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(15,23,42,.08);
+  background: rgba(255,255,255,.75);
+}
+.legend-item span{
+  width:10px;
+  height:10px;
+  border-radius:999px;
+  display:inline-block;
+}
+.legend-item.t-oficial span{ background: rgba(37,99,235,.7); }
+.legend-item.t-civico span{ background: rgba(245,158,11,.8); }
+.legend-item.t-salud span{ background: rgba(16,185,129,.8); }
+.legend-item.t-conmemorativo span{ background: rgba(168,85,247,.8); }
+.legend-item.t-cultural span{ background: rgba(236,72,153,.75); }
+/* Header días centrados */
+.cal-head > div{ text-align:center; }
+
+/* Día con suficiente altura para 2 eventos */
+.day{
+  height: 120px;
+  border-radius: 14px;
+  background: #f3f6fb;
+  border: 1px solid rgba(15,23,42,.08);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  padding: 8px 8px;
+  gap: 5px;
+  overflow:hidden;
+}
+
+.day-num{
+  font-size: 13px;
+  font-weight: 950;
+  line-height: 1;
+  color:#0f172a;
+  opacity: .95;
+}
+
+.day-tag{
+  font-size: 10px;
+  font-weight: 950;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(0,0,0,.10);
+}
+
+/* 3 líneas reales */
+.day-sub{
+  font-size: 10.5px;
+  font-weight: 850;
+  line-height: 1.15;
+  text-align: center;
+  color: rgba(15,23,42,.82);
+
+  display: -webkit-box;
+  display: box;
+  -webkit-box-orient: vertical;
+  box-orient: vertical;
+
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+
+  overflow: hidden;
+  white-space: normal;
+  max-width: 100%;
+  padding: 0 2px;
+}
+
+/* Hoy */
+.day.today{
+  background: rgba(37,99,235,.18);
+  border-color: rgba(37,99,235,.45);
+}
+
+/* Colores por tipo */
+.day.t-oficial{ background: rgba(37,99,235,.12); border-color: rgba(37,99,235,.35); }
+.day.t-oficial .day-tag{ background: rgba(37,99,235,.18); color:#1e3a8a; border-color: rgba(37,99,235,.28); }
+
+.day.t-civico{ background: rgba(245,158,11,.12); border-color: rgba(245,158,11,.35); }
+.day.t-civico .day-tag{ background: rgba(245,158,11,.18); color:#7c2d12; border-color: rgba(245,158,11,.28); }
+
+.day.t-salud{ background: rgba(16,185,129,.12); border-color: rgba(16,185,129,.35); }
+.day.t-salud .day-tag{ background: rgba(16,185,129,.18); color:#065f46; border-color: rgba(16,185,129,.28); }
+
+.day.t-conmemorativo{ background: rgba(168,85,247,.12); border-color: rgba(168,85,247,.32); }
+.day.t-conmemorativo .day-tag{ background: rgba(168,85,247,.18); color:#5b21b6; border-color: rgba(168,85,247,.25); }
+
+.day.t-cultural{ background: rgba(236,72,153,.11); border-color: rgba(236,72,153,.30); }
+.day.t-cultural .day-tag{ background: rgba(236,72,153,.16); color:#9d174d; border-color: rgba(236,72,153,.24); }
+
+/* Leyenda */
+.cal-legend{
+  margin-top:12px;
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.legend-item{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-weight:900;
+  font-size:13px;
+  padding:8px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(15,23,42,.08);
+  background: rgba(255,255,255,.75);
+}
+.legend-item span{
+  width:10px; height:10px; border-radius:999px; display:inline-block;
+}
+.legend-item.t-oficial span{ background: rgba(37,99,235,.75); }
+.legend-item.t-civico span{ background: rgba(245,158,11,.85); }
+.legend-item.t-salud span{ background: rgba(16,185,129,.85); }
+.legend-item.t-conmemorativo span{ background: rgba(168,85,247,.85); }
+.legend-item.t-cultural span{ background: rgba(236,72,153,.80); }
+
+/* Responsive */
+@media (max-width: 900px){
+  .day{ height: 110px; }
+}
+@media (max-width: 520px){
+  .day{ height: 88px; padding: 6px; }
+  .day-sub{ -webkit-line-clamp: 2; line-clamp: 2; }
+}

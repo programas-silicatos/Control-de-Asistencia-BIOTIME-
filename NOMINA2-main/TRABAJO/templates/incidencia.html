@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div style="max-width: 980px; margin: 0 auto; padding: 20px;">
+  <h2 style="margin-bottom: 6px;">Panel RH — Vacaciones 🟨</h2>
+  <p style="margin-top: 0; color: #555;">
+    Aquí RH registra periodos de vacaciones por empleado. (Luego agregamos incapacidad/licencia)
+  </p>
+
+  <div style="display:flex; gap:12px; align-items:center; margin: 14px 0 18px;">
+    <a href="{{ url_for('incidencia_nueva') }}"
+       style="background:#111827; color:white; padding:10px 14px; border-radius:10px; text-decoration:none;">
+      + Nueva Vacación
+    </a>
+
+    <form method="get" action="{{ url_for('incidencias') }}" style="display:flex; gap:8px; align-items:center;">
+      <input type="text" name="q" value="{{ request.args.get('q','') }}" placeholder="Buscar UID (ej. 2013)"
+             style="padding:10px 12px; border-radius:10px; border:1px solid #d1d5db; width: 220px;">
+      <button type="submit"
+              style="padding:10px 14px; border-radius:10px; border:1px solid #d1d5db; background:white;">
+        Buscar
+      </button>
+    </form>
+  </div>
+
+  <div style="border:1px solid #e5e7eb; border-radius:14px; overflow:hidden;">
+    <table style="width:100%; border-collapse:collapse;">
+      <thead style="background:#f3f4f6;">
+        <tr>
+          <th style="text-align:left; padding:12px;">UID</th>
+          <th style="text-align:left; padding:12px;">Tipo</th>
+          <th style="text-align:left; padding:12px;">Inicio</th>
+          <th style="text-align:left; padding:12px;">Fin</th>
+          <th style="text-align:left; padding:12px;">Comentario</th>
+          <th style="text-align:right; padding:12px;">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if incidencias and incidencias|length > 0 %}
+          {% for it in incidencias %}
+          <tr style="border-top:1px solid #e5e7eb;">
+            <td style="padding:12px;">{{ it.uid }}</td>
+            <td style="padding:12px;">
+              <span style="background:#FFEB9C; padding:4px 10px; border-radius:999px; display:inline-block;">
+                {{ it.tipo }}
+              </span>
+            </td>
+            <td style="padding:12px;">{{ it.inicio }}</td>
+            <td style="padding:12px;">{{ it.fin }}</td>
+            <td style="padding:12px; color:#374151;">{{ it.comentario }}</td>
+            <td style="padding:12px; text-align:right;">
+              <!-- luego lo conectamos -->
+              <a href="#" style="color:#ef4444; text-decoration:none;">Eliminar</a>
+            </td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr>
+            <td colspan="6" style="padding:16px; color:#6b7280;">
+              No hay vacaciones registradas.
+            </td>
+          </tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+
+  <div style="margin-top: 16px; color:#6b7280; font-size: 14px;">
+    Tip: al generar el Excel, estos días saldrán en amarillo 🟨 y en la columna "VACACIONES".
+  </div>
+</div>
+
+{% endblock %}
